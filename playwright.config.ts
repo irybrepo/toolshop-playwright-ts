@@ -13,6 +13,7 @@ export default defineConfig({
   reporter: "html",
   use: {
     baseURL: process.env.BASE_URL || "https://practicesoftwaretesting.com",
+    testIdAttribute: "data-test",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
@@ -21,7 +22,7 @@ export default defineConfig({
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        channel: "chrome",
+        channel: process.env.CI ? undefined : "chrome",
       },
     },
   ],
