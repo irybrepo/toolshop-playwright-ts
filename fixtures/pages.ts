@@ -1,4 +1,5 @@
 import { test as base } from "@playwright/test";
+import { ProductsApiClient } from "../api/ProductsApiClient";
 import { CartPage } from "../pages/CartPage";
 import { CheckoutPage } from "../pages/CheckoutPage";
 import { HomePage } from "../pages/HomePage";
@@ -9,6 +10,7 @@ export interface PageFixtures {
   productPage: ProductPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
+  productsApi: ProductsApiClient;
 }
 
 export const test = base.extend<PageFixtures>({
@@ -23,6 +25,9 @@ export const test = base.extend<PageFixtures>({
   },
   checkoutPage: async ({ page }, use) => {
     await use(new CheckoutPage(page));
+  },
+  productsApi: async ({ request }, use) => {
+    await use(new ProductsApiClient(request));
   },
 });
 
