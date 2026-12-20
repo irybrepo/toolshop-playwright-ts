@@ -3,6 +3,8 @@
 End-to-end and API test automation framework built with **Playwright** and **TypeScript** for [Practice Software Testing (Toolshop)](https://practicesoftwaretesting.com).<br> 
 Designed around strict static typing with layered Page Object abstractions and deterministic CI execution.
 
+<img width="1280" height="788" alt="image_d74c44c2" src="https://github.com/user-attachments/assets/84ab390f-ff57-40f7-8afb-2cdb28a39973" />
+
 ## Architecture
 
 | Layer | Directory | Responsibility |
